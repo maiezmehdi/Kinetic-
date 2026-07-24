@@ -44,7 +44,7 @@ export function ProductCard({ product, reason, index = 0 }: ProductCardProps) {
           )}
         </div>
 
-        <div className="space-y-1.5 p-4">
+        <div className="space-y-2.5 p-5">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <h3 className="truncate text-title-md text-on-surface">
