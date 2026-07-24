@@ -11,6 +11,7 @@ import {
 import { TopAppBar } from "@/components/nav/top-app-bar";
 import { PageTransition } from "@/components/page-transition";
 import { AiBadge } from "@/components/ai/ai-badge";
+import { ThemeSegmented } from "@/components/theme/theme-toggle";
 
 const ROWS = [
   { icon: Package, label: "Orders", meta: "2 active" },
@@ -53,6 +54,19 @@ export default function ProfilePage() {
             all-weather gear in cobalt and obsidian. I&apos;ll keep surfacing
             releases that fit.
           </p>
+        </section>
+
+        {/* Appearance */}
+        <section className="flex items-center justify-between gap-4 rounded-2xl glass-card p-stack-md">
+          <div>
+            <p className="text-body-lg font-semibold text-on-surface">
+              Appearance
+            </p>
+            <p className="text-body-sm text-on-surface-variant">
+              Light or dark — follows your device by default.
+            </p>
+          </div>
+          <ThemeSegmented />
         </section>
 
         {/* Rows */}

@@ -45,7 +45,7 @@ export default function HomePage() {
               <MapPin size={16} className="text-primary-container" fill="currentColor" />
               <span className="text-label-caps text-primary">IN STORE NOW?</span>
             </div>
-            <p className="relative flex items-center justify-between text-title-md leading-tight text-on-primary-container">
+            <p className="relative flex items-center justify-between text-title-md leading-tight text-on-surface">
               You&apos;re near {NEAREST_STORE.name} — switch to In-Store Mode.
               <ChevronRight
                 size={22}
@@ -96,12 +96,12 @@ export default function HomePage() {
                 AI TOP PICK
               </div>
               <div className="absolute inset-x-6 bottom-6">
-                <h3 className="text-title-md text-on-surface">{hero.name}</h3>
-                <p className="mb-3 text-body-sm text-on-surface-variant">
+                <h3 className="text-title-md text-white">{hero.name}</h3>
+                <p className="mb-3 text-body-sm text-white/70">
                   {hero.description.split(".")[0]}.
                 </p>
                 <div className="flex items-center justify-between">
-                  <span className="text-title-md font-bold tabular-nums text-primary">
+                  <span className="text-title-md font-bold tabular-nums text-primary-fixed">
                     {formatPrice(hero.price)}
                   </span>
                   <HomeAddToBag product={hero} />

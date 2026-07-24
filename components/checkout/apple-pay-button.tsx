@@ -36,7 +36,7 @@ export function ApplePayButton({
         onClick={onClick}
         disabled={disabled}
         aria-label={label}
-        className="flex h-16 w-24 items-center justify-center rounded-xl bg-white text-black transition-transform active:scale-[0.98] disabled:opacity-40 md:w-32"
+        className="flex h-16 w-24 items-center justify-center rounded-xl bg-on-surface text-background transition-transform active:scale-[0.98] disabled:opacity-40 md:w-32"
       >
         <AppleGlyph />
       </button>

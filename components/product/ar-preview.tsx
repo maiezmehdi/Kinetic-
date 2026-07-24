@@ -24,7 +24,8 @@ export function ArPreview({ product, open, onClose }: ArPreviewProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[60] flex flex-col"
+          data-theme="dark"
+          className="fixed inset-0 z-[60] flex flex-col text-on-surface"
         >
           {/* Mock camera feed */}
           <div className="absolute inset-0 bg-gradient-to-b from-surface-container to-background">

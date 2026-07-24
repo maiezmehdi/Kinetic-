@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Menu, Bell, X } from "lucide-react";
 import type { ReactNode } from "react";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 
 interface TopAppBarProps {
   title?: string;
@@ -65,7 +66,8 @@ export function TopAppBar({
         </h1>
       )}
 
-      <div className="flex h-11 w-11 items-center justify-end">
+      <div className="flex items-center justify-end gap-1">
+        <ThemeToggle />
         {right ?? (
           <button
             aria-label="Notifications"

@@ -191,13 +191,7 @@ export default function CheckoutPage() {
 
       {/* Fixed CTA */}
       {!empty && (
-        <footer
-          className="fixed inset-x-0 bottom-0 z-40 px-container-padding pb-24 pt-6"
-          style={{
-            background:
-              "linear-gradient(to top, rgba(14,14,16,1) 0%, rgba(14,14,16,0) 100%)",
-          }}
-        >
+        <footer className="scrim-bottom fixed inset-x-0 bottom-0 z-40 px-container-padding pb-24 pt-6">
           <div className="mx-auto max-w-2xl">
             <ApplePayButton
               label={`Buy · ${formatPrice(subtotal)}`}

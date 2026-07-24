@@ -16,8 +16,8 @@ export default function InStorePage() {
 
   return (
     <PageTransition>
-      {/* Distinct, slightly lighter surface for the in-store context */}
-      <div className="fixed inset-0 bg-surface-dim">
+      {/* In-Store Mode is a deliberately distinct, always-dark context. */}
+      <div data-theme="dark" className="fixed inset-0 bg-surface-dim">
         {/* Header */}
         <header className="absolute left-0 right-0 top-0 z-30 flex items-center justify-between bg-surface/80 px-container-padding py-4 backdrop-blur-md">
           <div className="flex items-center gap-3">

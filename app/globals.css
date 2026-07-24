@@ -7,40 +7,45 @@
   primary actions + AI moments only.
 */
 @theme {
-  --color-background: #0e0e10;
-  --color-surface: #131315;
-  --color-surface-dim: #131315;
-  --color-surface-container-lowest: #0e0e10;
-  --color-surface-container-low: #1b1b1d;
-  --color-surface-container: #201f21;
-  --color-surface-container-high: #2a2a2c;
-  --color-surface-container-highest: #353437;
-  --color-surface-variant: #353437;
-  --color-surface-bright: #39393b;
+  /*
+    Color tokens indirect through --c-* so the whole palette can flip between
+    light and dark at runtime while Tailwind still generates the utilities.
+    The raw --c-* values live in the theme blocks below.
+  */
+  --color-background: var(--c-background);
+  --color-surface: var(--c-surface);
+  --color-surface-dim: var(--c-surface-dim);
+  --color-surface-container-lowest: var(--c-surface-container-lowest);
+  --color-surface-container-low: var(--c-surface-container-low);
+  --color-surface-container: var(--c-surface-container);
+  --color-surface-container-high: var(--c-surface-container-high);
+  --color-surface-container-highest: var(--c-surface-container-highest);
+  --color-surface-variant: var(--c-surface-variant);
+  --color-surface-bright: var(--c-surface-bright);
 
-  --color-on-surface: #e5e1e4;
-  --color-on-surface-variant: #c4c5d9;
-  --color-outline: #8e90a2;
-  --color-outline-variant: #434656;
+  --color-on-surface: var(--c-on-surface);
+  --color-on-surface-variant: var(--c-on-surface-variant);
+  --color-outline: var(--c-outline);
+  --color-outline-variant: var(--c-outline-variant);
 
-  --color-primary: #b8c3ff;
-  --color-primary-container: #2d5bff;
-  --color-on-primary-container: #efefff;
-  --color-on-primary: #002387;
-  --color-primary-fixed: #dde1ff;
+  --color-primary: var(--c-primary);
+  --color-primary-container: var(--c-primary-container);
+  --color-on-primary-container: var(--c-on-primary-container);
+  --color-on-primary: var(--c-on-primary);
+  --color-primary-fixed: var(--c-primary-fixed);
 
-  --color-secondary: #c6c7c5;
-  --color-secondary-container: #454746;
+  --color-secondary: var(--c-secondary);
+  --color-secondary-container: var(--c-secondary-container);
 
-  --color-tertiary: #ffb59b;
-  --color-tertiary-container: #c24100;
-  --color-on-tertiary-container: #ffece6;
+  --color-tertiary: var(--c-tertiary);
+  --color-tertiary-container: var(--c-tertiary-container);
+  --color-on-tertiary-container: var(--c-on-tertiary-container);
 
-  --color-error: #ffb4ab;
-  --color-error-container: #93000a;
+  --color-error: var(--c-error);
+  --color-error-container: var(--c-error-container);
 
-  --color-success: #2fbf71;
-  --color-warning: #ffb020;
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
 
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
@@ -63,8 +68,103 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-:root {
+/*
+  Dark is the default (and also the forced value for any subtree tagged
+  [data-theme="dark"] — e.g. In-Store Mode, the camera/AR views — even when
+  the app root is in light mode).
+*/
+:root,
+[data-theme="dark"] {
   color-scheme: dark;
+
+  --c-background: #0e0e10;
+  --c-surface: #131315;
+  --c-surface-dim: #131315;
+  --c-surface-container-lowest: #0e0e10;
+  --c-surface-container-low: #1b1b1d;
+  --c-surface-container: #201f21;
+  --c-surface-container-high: #2a2a2c;
+  --c-surface-container-highest: #353437;
+  --c-surface-variant: #353437;
+  --c-surface-bright: #39393b;
+
+  --c-on-surface: #e5e1e4;
+  --c-on-surface-variant: #c4c5d9;
+  --c-outline: #8e90a2;
+  --c-outline-variant: #434656;
+
+  --c-primary: #b8c3ff;
+  --c-primary-container: #2d5bff;
+  --c-on-primary-container: #efefff;
+  --c-on-primary: #002387;
+  --c-primary-fixed: #dde1ff;
+
+  --c-secondary: #c6c7c5;
+  --c-secondary-container: #454746;
+
+  --c-tertiary: #ffb59b;
+  --c-tertiary-container: #c24100;
+  --c-on-tertiary-container: #ffece6;
+
+  --c-error: #ffb4ab;
+  --c-error-container: #93000a;
+
+  --c-success: #2fbf71;
+  --c-warning: #ffb020;
+
+  --glass-card-bg: rgba(26, 26, 30, 0.8);
+  --glass-card-border: rgba(40, 40, 43, 1);
+  --glass-panel-bg: rgba(26, 26, 30, 0.7);
+  --glass-panel-border: rgba(255, 255, 255, 0.08);
+}
+
+/*
+  Light theme. A warm off-white "paper" system — no pure white, dark ink text,
+  the same scarce Electric Cobalt accent (darkened slightly for legible accent
+  text on light surfaces). Placed last so it wins on the root when active.
+*/
+[data-theme="light"] {
+  color-scheme: light;
+
+  --c-background: #f5f5f2;
+  --c-surface: #fbfbf9;
+  --c-surface-dim: #e8e8e4;
+  --c-surface-container-lowest: #fefefe;
+  --c-surface-container-low: #f3f3ef;
+  --c-surface-container: #edede9;
+  --c-surface-container-high: #e7e7e2;
+  --c-surface-container-highest: #e1e1dc;
+  --c-surface-variant: #e4e4df;
+  --c-surface-bright: #fefefe;
+
+  --c-on-surface: #1a1a1c;
+  --c-on-surface-variant: #48484d;
+  --c-outline: #77777e;
+  --c-outline-variant: #c9cace;
+
+  --c-primary: #1b47e6;
+  --c-primary-container: #2d5bff;
+  --c-on-primary-container: #f4f6ff;
+  --c-on-primary: #ffffff;
+  --c-primary-fixed: #dde1ff;
+
+  --c-secondary: #5b5c5e;
+  --c-secondary-container: #dcdde0;
+
+  --c-tertiary: #b04a17;
+  --c-tertiary-container: #ffdbcf;
+  --c-on-tertiary-container: #3a0f00;
+
+  --c-error: #ba1a1a;
+  --c-error-container: #ffdad6;
+
+  --c-success: #1c8f4f;
+  --c-warning: #9a6400;
+
+  --glass-card-bg: rgba(255, 255, 255, 0.72);
+  --glass-card-border: rgba(0, 0, 0, 0.07);
+  --glass-panel-bg: rgba(255, 255, 255, 0.68);
+  --glass-panel-border: rgba(0, 0, 0, 0.06);
 }
 
 html,
@@ -133,24 +233,33 @@ body {
   font-family: var(--font-display);
 }
 
-/* Glass / depth utilities */
+/* Glass / depth utilities — theme-aware via the --glass-* vars */
 .glass-card {
-  background: rgba(26, 26, 30, 0.8);
+  background: var(--glass-card-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(40, 40, 43, 1);
+  border: 1px solid var(--glass-card-border);
 }
 .glass-panel {
-  background: rgba(26, 26, 30, 0.7);
+  background: var(--glass-panel-bg);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--glass-panel-border);
 }
+/* Scrims over product imagery stay dark in both themes (photos are dark). */
 .scrim-gradient {
   background: linear-gradient(
     to top,
     rgba(14, 14, 16, 0.9) 0%,
     rgba(14, 14, 16, 0) 100%
+  );
+}
+/* Bottom fade behind sticky CTAs — follows the current theme background. */
+.scrim-bottom {
+  background: linear-gradient(
+    to top,
+    var(--color-background) 0%,
+    color-mix(in oklab, var(--color-background) 0%, transparent) 100%
   );
 }
 
