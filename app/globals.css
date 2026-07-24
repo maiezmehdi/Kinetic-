@@ -69,6 +69,67 @@
 }
 
 /*
+  Re-map --color-* → --c-* on EVERY themed scope, not just :root.
+
+  Tailwind's @theme emits these mappings onto :root only. A var() inside a
+  custom property is substituted at the element that DECLARES it, so
+  `--color-on-surface: var(--c-on-surface)` resolves once at :root (using the
+  root theme) and that concrete value inherits into every descendant —
+  including subtrees tagged [data-theme="dark"]. The nested override of
+  --c-* would then be ignored, so In-Store Mode and the camera/AR views
+  rendered with the ROOT theme's colours (dark ink text on a black camera
+  feed, a light-mode floorplan, etc.). Redeclaring the mapping on any element
+  carrying a [data-theme] attribute forces the substitution to happen in that
+  element's own scope, so nested themes resolve correctly.
+*/
+:root,
+[data-theme] {
+  /*
+    Re-assert the base text colour at every themed scope. `color` is a normal
+    inherited property, so text without an explicit colour would otherwise
+    inherit the concrete value computed on <body> at the root theme — leaving
+    unclassed headings (e.g. the In-Store "CyberShop" title) dark-on-dark
+    inside a [data-theme="dark"] subtree.
+  */
+  color: var(--color-on-surface);
+
+  --color-background: var(--c-background);
+  --color-surface: var(--c-surface);
+  --color-surface-dim: var(--c-surface-dim);
+  --color-surface-container-lowest: var(--c-surface-container-lowest);
+  --color-surface-container-low: var(--c-surface-container-low);
+  --color-surface-container: var(--c-surface-container);
+  --color-surface-container-high: var(--c-surface-container-high);
+  --color-surface-container-highest: var(--c-surface-container-highest);
+  --color-surface-variant: var(--c-surface-variant);
+  --color-surface-bright: var(--c-surface-bright);
+
+  --color-on-surface: var(--c-on-surface);
+  --color-on-surface-variant: var(--c-on-surface-variant);
+  --color-outline: var(--c-outline);
+  --color-outline-variant: var(--c-outline-variant);
+
+  --color-primary: var(--c-primary);
+  --color-primary-container: var(--c-primary-container);
+  --color-on-primary-container: var(--c-on-primary-container);
+  --color-on-primary: var(--c-on-primary);
+  --color-primary-fixed: var(--c-primary-fixed);
+
+  --color-secondary: var(--c-secondary);
+  --color-secondary-container: var(--c-secondary-container);
+
+  --color-tertiary: var(--c-tertiary);
+  --color-tertiary-container: var(--c-tertiary-container);
+  --color-on-tertiary-container: var(--c-on-tertiary-container);
+
+  --color-error: var(--c-error);
+  --color-error-container: var(--c-error-container);
+
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
+}
+
+/*
   Dark is the default (and also the forced value for any subtree tagged
   [data-theme="dark"] — e.g. In-Store Mode, the camera/AR views — even when
   the app root is in light mode).
