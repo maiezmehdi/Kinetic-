@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+/*
+  CyberShop 2026 — design tokens.
+  Sourced from the approved screen mockups (Kinetic Enterprise Retail system):
+  a dark-mode-first "Cyber-Minimalism" palette. Electric Cobalt is scarce —
+  primary actions + AI moments only.
+*/
+@theme {
+  --color-background: #0e0e10;
+  --color-surface: #131315;
+  --color-surface-dim: #131315;
+  --color-surface-container-lowest: #0e0e10;
+  --color-surface-container-low: #1b1b1d;
+  --color-surface-container: #201f21;
+  --color-surface-container-high: #2a2a2c;
+  --color-surface-container-highest: #353437;
+  --color-surface-variant: #353437;
+  --color-surface-bright: #39393b;
+
+  --color-on-surface: #e5e1e4;
+  --color-on-surface-variant: #c4c5d9;
+  --color-outline: #8e90a2;
+  --color-outline-variant: #434656;
+
+  --color-primary: #b8c3ff;
+  --color-primary-container: #2d5bff;
+  --color-on-primary-container: #efefff;
+  --color-on-primary: #002387;
+  --color-primary-fixed: #dde1ff;
+
+  --color-secondary: #c6c7c5;
+  --color-secondary-container: #454746;
+
+  --color-tertiary: #ffb59b;
+  --color-tertiary-container: #c24100;
+  --color-on-tertiary-container: #ffece6;
+
+  --color-error: #ffb4ab;
+  --color-error-container: #93000a;
+
+  --color-success: #2fbf71;
+  --color-warning: #ffb020;
+
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+
+  --font-display: var(--font-geist-sans), "Geist", system-ui, sans-serif;
+  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Typographic scale from the design system */
+.text-display-xl {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 52px;
+  letter-spacing: -0.04em;
+}
+.text-headline-lg {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 38px;
+  letter-spacing: -0.02em;
+}
+.text-headline-lg-mobile {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 34px;
+  letter-spacing: -0.02em;
+}
+.text-title-md {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+}
+.text-body-lg {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+.text-body-sm {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+.text-label-caps {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Glass / depth utilities */
+.glass-card {
+  background: rgba(26, 26, 30, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(40, 40, 43, 1);
+}
+.glass-panel {
+  background: rgba(26, 26, 30, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.scrim-gradient {
+  background: linear-gradient(
+    to top,
+    rgba(14, 14, 16, 0.9) 0%,
+    rgba(14, 14, 16, 0) 100%
+  );
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* AI "moment" animations */
+@keyframes pulse-cobalt {
+  0% {
+    box-shadow: 0 0 0 0 rgba(45, 91, 255, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(45, 91, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(45, 91, 255, 0);
+  }
+}
+.ai-pulse {
+  animation: pulse-cobalt 2s infinite;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(45, 91, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(45, 91, 255, 0.3);
+  }
+}
+.ai-glow {
+  box-shadow: 0 0 20px rgba(45, 91, 255, 0.2);
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+@keyframes scan-move {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #2d5bff, transparent);
+  animation: scan-move 3s ease-in-out infinite;
+}
+
+@keyframes map-pulse-blue {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(45, 91, 255, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 15px rgba(45, 91, 255, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(45, 91, 255, 0);
+  }
+}
+.map-dot-pulse {
+  animation: map-pulse-blue 2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
