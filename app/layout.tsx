@@ -1,21 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
 import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart";
 import { BottomTabBar } from "@/components/nav/bottom-tab-bar";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "CyberShop — Bridge the gap between showroom and online",
@@ -36,10 +23,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${GeistSans.variable} ${inter.variable} ${jetbrains.variable}`}
-    >
+    <html lang="en" className={GeistSans.variable}>
+      <head>
+        {/*
+          Inter + JetBrains Mono are loaded at runtime (not via next/font),
+          so the production build never depends on reaching Google Fonts —
+          the Vercel build stays deterministic and offline-safe. Geist is
+          bundled locally by the `geist` package.
+        */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="min-h-dvh bg-background text-on-surface antialiased">
         <CartProvider>
           {children}
